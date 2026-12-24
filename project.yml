@@ -1,0 +1,38 @@
+name: SlipSpend
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  SlipSpend:
+    type: application
+    platform: iOS
+    sources:
+      - SlipSpend
+    info:
+      path: SlipSpend/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: SlipSpend
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryUsageDescription: "SlipSpend reads bank transfer slips saved in your photo library to record your spending. Images never leave your device."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.slipspend
+        GENERATE_INFOPLIST_FILE: NO
+
+  SlipSpendTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SlipSpendTests
+    dependencies:
+      - target: SlipSpend
